@@ -21,10 +21,2433 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --canvas: #f7f6f2;
+        --paper: #fbf9f5;
+        --surface: #ffffff;
+        --surface-muted: #f2efe8;
+        --cover-bg: #ece8df;
+        --border: #e2dfd7;
+        --border-strong: #d6d1c7;
+        --ink: #1c1917;
+        --ink-2: #44403c;
+        --muted: #57534e;
+        --subtle: #78716c;
+        --faint: #8c857b;
+        --dot: #c7c1b5;
+        --accent: #1b4332;
+        --accent-hover: #143628;
+        --accent-ink: #f7f6f2;
+        --ok-bg: #f2f8f4;
+        --ok-border: #b9d1c3;
+        --ok-ink: #143628;
+        --warn-bg: #fdf9f0;
+        --warn-border: #d9c398;
+        --warn-ink: #614515;
+        --danger: #991b1b;
+        --serif: "Fraunces", Georgia, "Times New Roman", serif;
+        --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      ::selection {
+        background: #d8e5dd;
+        color: #143628;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Top bar: strict 3-zone contract */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(247, 246, 242, 0.95);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand {
+        font-family: var(--serif);
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+        text-decoration: none;
+      }
+
+      .brand:hover {
+        text-decoration: none;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        padding: 4px 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .nav-btn:hover {
+        color: var(--ink);
+      }
+
+      .nav-btn[aria-current="true"] {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--border-strong);
+        font-weight: 500;
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .btn-sm {
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .btn-icon {
+        width: 38px;
+        height: 38px;
+        min-height: 38px;
+        padding: 0;
+        background: var(--surface);
+        color: var(--ink-2);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+      }
+
+      .btn-icon:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+
+      /* Main layout */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 28px 24px 64px;
+      }
+
+      .masthead {
+        margin-bottom: 22px;
+      }
+
+      .masthead h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(28px, 3.2vw, 38px);
+        font-weight: 500;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-wrap: balance;
+        max-width: 720px;
+      }
+
+      .masthead p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        max-width: 640px;
+        font-size: 15px;
+      }
+
+      /* Search panel */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .search-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .search-field {
+        position: relative;
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+
+      .search-field svg.search-ico {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--subtle);
+        pointer-events: none;
+      }
+
+      .search-field input[type="search"] {
+        width: 100%;
+        height: 44px;
+        padding: 0 36px 0 38px;
+        background: var(--paper);
+        border: 1px solid #d8d3c8;
+        border-radius: 8px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+
+      .search-field input[type="search"]::placeholder {
+        color: var(--faint);
+      }
+
+      .clear-input {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 26px;
+        height: 26px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--subtle);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      .clear-input:hover {
+        color: var(--ink);
+      }
+
+      .clear-input[hidden] {
+        display: none;
+      }
+
+      select.ctrl {
+        height: 44px;
+        padding: 0 12px;
+        background: var(--paper);
+        border: 1px solid #d8d3c8;
+        border-radius: 8px;
+        font-size: 14px;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .panel-divider {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #ece9e2;
+      }
+
+      .genre-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .genre-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--subtle);
+      }
+
+      .text-link-btn {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .text-link-btn:hover {
+        text-decoration: underline;
+      }
+
+      .text-link-btn[hidden] {
+        display: none;
+      }
+
+      .genres {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .genre-btn {
+        background: var(--canvas);
+        border: 1px solid var(--border);
+        color: #292524;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+
+      .genre-btn:hover {
+        border-color: rgba(27, 67, 50, 0.55);
+      }
+
+      .genre-btn[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .options-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .option-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+      }
+
+      label.chk {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      label.chk:hover {
+        color: var(--ink);
+      }
+
+      label.chk input {
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      /* Meta bar & raw query */
+      .meta-block {
+        margin: 22px 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 16px;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+
+      .meta-counts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+      }
+
+      .meta-strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .meta-sep {
+        color: var(--dot);
+      }
+
+      .meta-accent {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .meta-error {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--danger);
+      }
+
+      details.raw-query {
+        font-size: 12px;
+        color: var(--subtle);
+      }
+
+      details.raw-query summary {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        user-select: none;
+      }
+
+      details.raw-query summary:hover {
+        color: var(--ink);
+      }
+
+      .raw-query-box {
+        margin-top: 8px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .raw-query-box code {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: #292524;
+        white-space: pre-wrap;
+        word-break: break-all;
+        line-height: 1.55;
+      }
+
+      /* Catalog grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 150ms ease, border-color 150ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+
+      .card-main {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .card-main:focus-visible {
+        outline-offset: -2px;
+      }
+
+      .cover {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: var(--cover-bg);
+        border-bottom: 1px solid #e8e4dc;
+        overflow: hidden;
+      }
+
+      .cover img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 200ms ease;
+      }
+
+      .card:hover .cover img {
+        transform: scale(1.02);
+      }
+
+      .bookplate {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+        background: linear-gradient(180deg, #edeae2 0%, #e2ddd2 100%);
+        color: var(--ink-2);
+      }
+
+      .bookplate-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid #c9c2b4;
+        display: grid;
+        place-items: center;
+        margin-bottom: 10px;
+        color: var(--accent);
+      }
+
+      .bookplate-title {
+        font-family: var(--serif);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: #292524;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .bookplate-author {
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--subtle);
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 14px;
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--ink);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: color 150ms ease;
+      }
+
+      .card:hover .card-title {
+        color: var(--accent);
+      }
+
+      .card-author {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-meta {
+        margin-top: auto;
+        padding-top: 12px;
+        font-size: 12px;
+        color: var(--subtle);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 6px;
+      }
+
+      .stash-pin {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        background: rgba(28, 25, 23, 0.72);
+        color: var(--canvas);
+        transition: background-color 150ms ease;
+      }
+
+      .stash-pin:hover,
+      .stash-pin[aria-pressed="true"] {
+        background: var(--accent);
+      }
+
+      /* Skeleton loading */
+      .skeleton {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .skel-cover {
+        aspect-ratio: 1 / 1;
+        background: #eae6dd;
+      }
+
+      .skel-body {
+        padding: 14px;
+      }
+
+      .skel-line {
+        height: 12px;
+        border-radius: 4px;
+        background: #ece8df;
+        margin-bottom: 8px;
+      }
+
+      .skel-line.short {
+        width: 60%;
+      }
+
+      .skel-line.tiny {
+        width: 45%;
+        margin-bottom: 0;
+        margin-top: 14px;
+      }
+
+      /* Empty state */
+      .empty-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 56px 20px;
+        text-align: center;
+      }
+
+      .empty-box h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      .empty-box p {
+        margin: 8px auto 20px;
+        max-width: 440px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .more-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 32px;
+      }
+
+      .more-wrap[hidden] {
+        display: none;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface-muted);
+      }
+
+      .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 22px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        font-size: 12px;
+        color: #6b655d;
+      }
+
+      .footer-inner p {
+        margin: 0;
+        max-width: 780px;
+      }
+
+      .footer-tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--faint);
+        white-space: nowrap;
+      }
+
+      /* Native dialogs */
+      dialog {
+        padding: 0;
+        border: 1px solid #d8d3c8;
+        border-radius: 12px;
+        background: var(--paper);
+        color: var(--ink);
+        width: min(900px, 94vw);
+        max-height: 92vh;
+        overflow: hidden;
+      }
+
+      dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+
+      dialog::backdrop {
+        background: rgba(28, 25, 23, 0.74);
+      }
+
+      dialog.stash-dialog {
+        width: min(760px, 94vw);
+        max-height: 86vh;
+      }
+
+      .dlg-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dlg-title-wrap {
+        min-width: 0;
+        flex: 1 1 240px;
+      }
+
+      .dlg-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+
+      .dlg-subtitle {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dlg-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .player-wrap {
+        width: 100%;
+        height: 330px;
+        background: #161513;
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .player-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .dlg-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      .accession-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 28px;
+        margin: 0 0 18px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .acc-row {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+      }
+
+      .acc-row dt {
+        width: 120px;
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--subtle);
+      }
+
+      .acc-row dd {
+        margin: 0;
+        min-width: 0;
+        word-break: break-word;
+        color: var(--ink);
+      }
+
+      .acc-row dd.mono {
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+
+      .notes-title {
+        margin: 0 0 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .notes-text {
+        margin: 0 0 18px;
+        max-width: 68ch;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #292524;
+        white-space: pre-line;
+      }
+
+      .rights-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+
+      .rights-box.good {
+        border-color: var(--ok-border);
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+
+      .rights-box.warn {
+        border-color: var(--warn-border);
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+      }
+
+      .rights-box strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .rights-box p {
+        margin: 0;
+        word-break: break-word;
+      }
+
+      .dlg-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* Stash list */
+      .stash-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .stash-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stash-item:last-child {
+        border-bottom: 0;
+      }
+
+      .stash-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .stash-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
+        object-fit: cover;
+        background: var(--cover-bg);
+        border: 1px solid #dfdbd2;
+        flex-shrink: 0;
+      }
+
+      .stash-info {
+        min-width: 0;
+      }
+
+      .stash-link {
+        display: block;
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stash-sub {
+        margin-top: 2px;
+        font-size: 12px;
+        color: var(--subtle);
+      }
+
+      .stash-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .stash-empty {
+        padding: 44px 16px;
+        text-align: center;
+      }
+
+      .stash-empty h3 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .stash-empty p {
+        margin: 8px auto 0;
+        max-width: 420px;
+        font-size: 14px;
+        color: var(--subtle);
+      }
+
+      @media (max-width: 1120px) {
+        .grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 860px) {
+        .topnav {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .accession-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .topbar-inner,
+        main,
+        .footer-inner {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .player-wrap {
+          height: 270px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" id="brandReset" class="brand">The Spoken Vault</a>
+
+        <nav class="topnav" id="topNav" aria-label="Catalog scopes">
+          <button type="button" class="nav-btn" data-scope="audiobooks" aria-current="true">
+            Audiobooks
+          </button>
+          <button type="button" class="nav-btn" data-scope="librivox">LibriVox</button>
+          <button type="button" class="nav-btn" data-scope="dramas">Audio Dramas</button>
+          <button type="button" class="nav-btn" data-scope="all">All Audio</button>
+        </nav>
+
+        <button type="button" id="stashBtn" class="btn btn-primary tabular">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+          </svg>
+          <span>My stash (<span id="stashCount">0</span>)</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="masthead">
+        <h1>Internet Archive Audiobook Catalog</h1>
+        <p>
+          Discover and stream public-domain audiobooks, LibriVox readings, poetry, and vintage radio
+          dramas directly from the Internet Archive.
+        </p>
+      </section>
+
+      <section class="panel" aria-label="Search and filter audiobooks">
+        <form id="searchForm" class="search-row">
+          <div class="search-field">
+            <svg
+              class="search-ico"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="q"
+              type="search"
+              placeholder='Search titles, authors, or topics — e.g. "sherlock holmes", "austen", "lovecraft"'
+              autocomplete="off"
+              aria-label="Search audiobooks by title, author, or topic"
+            />
+            <button type="button" id="clearQ" class="clear-input" aria-label="Clear search" hidden>
+              ✕
+            </button>
+          </div>
+
+          <select id="era" class="ctrl" aria-label="Era or decade">
+            <option value="">Any year</option>
+            <option value="pre1900">Before 1900</option>
+            <option value="1900">1900s</option>
+            <option value="1910">1910s</option>
+            <option value="1920">1920s</option>
+            <option value="1930">1930s</option>
+            <option value="1940">1940s</option>
+            <option value="1950">1950s</option>
+            <option value="1960">1960s</option>
+            <option value="1970">1970s</option>
+            <option value="1980">1980s</option>
+            <option value="1990">1990s</option>
+            <option value="2000">2000s</option>
+            <option value="2010">2010s</option>
+            <option value="2020">2020s</option>
+          </select>
+
+          <select id="lang" class="ctrl" aria-label="Language">
+            <option value="">Any language</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="es">Spanish</option>
+            <option value="it">Italian</option>
+            <option value="ru">Russian</option>
+            <option value="ja">Japanese</option>
+            <option value="la">Latin</option>
+          </select>
+
+          <select id="sort" class="ctrl" aria-label="Sort order">
+            <option value="downloads desc">Most listened</option>
+            <option value="year asc">Oldest first</option>
+            <option value="year desc">Newest first</option>
+            <option value="addeddate desc">Recently added</option>
+            <option value="titleSorter asc">Title A–Z</option>
+          </select>
+
+          <button type="submit" id="searchBtn" class="btn btn-primary">Search</button>
+          <button
+            type="button"
+            id="surpriseBtn"
+            class="btn btn-secondary"
+            title="Jump to a random page of matching audiobooks"
+          >
+            Surprise me
+          </button>
+        </form>
+
+        <div class="panel-divider">
+          <div class="genre-header">
+            <span class="genre-label">Subjects &amp; Genres</span>
+            <button type="button" id="clearGenres" class="text-link-btn" hidden>Clear genres</button>
+          </div>
+          <div id="genres" class="genres" role="group" aria-label="Audiobook genres"></div>
+        </div>
+
+        <div class="panel-divider options-row">
+          <div class="option-group" role="radiogroup" aria-label="Collection scope">
+            <label class="chk">
+              <input type="radio" name="scope" value="audiobooks" checked />
+              <span>Audiobooks &amp; Poetry</span>
+            </label>
+            <label class="chk">
+              <input type="radio" name="scope" value="librivox" />
+              <span>LibriVox Public Domain</span>
+            </label>
+            <label class="chk">
+              <input type="radio" name="scope" value="dramas" />
+              <span>Radio &amp; Audio Dramas</span>
+            </label>
+            <label class="chk">
+              <input type="radio" name="scope" value="all" />
+              <span>Any Audio</span>
+            </label>
+          </div>
+
+          <div class="option-group">
+            <label class="chk">
+              <input type="checkbox" id="deep" />
+              <span>Also match descriptions (noisier)</span>
+            </label>
+            <label class="chk">
+              <input type="checkbox" id="hideAdult" checked />
+              <span>Hide adult-tagged</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <div class="meta-block">
+        <div class="meta-bar">
+          <div id="metaCounts" class="meta-counts tabular">Searching Internet Archive…</div>
+          <div id="metaError" class="meta-error" hidden></div>
+        </div>
+
+        <details class="raw-query">
+          <summary>Show the raw Archive query</summary>
+          <div class="raw-query-box">
+            <code id="queryDisplay"></code>
+            <button type="button" id="copyQueryBtn" class="btn btn-secondary btn-sm">Copy</button>
+          </div>
+        </details>
+      </div>
+
+      <section id="grid" class="grid" aria-live="polite" aria-label="Audiobook search results"></section>
+
+      <div id="moreWrap" class="more-wrap" hidden>
+        <button type="button" id="moreBtn" class="btn btn-secondary">Load more audiobooks</button>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p>
+          All recordings and cover artwork are hosted by the
+          <a
+            href="https://archive.org/details/audio_bookspoetry"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Internet Archive
+          </a>
+          . Being listed does not guarantee public-domain status — check each item’s license before
+          reusing clips. Many audiobook uploads lack year metadata, so decade filters may hide them.
+        </p>
+        <span class="footer-tag">archive.org/advancedsearch</span>
+      </div>
+    </footer>
+
+    <!-- Audiobook Detail & Player Modal -->
+    <dialog id="itemDlg" aria-labelledby="dlgTitle">
+      <div class="dlg-head">
+        <div class="dlg-title-wrap">
+          <h2 id="dlgTitle" class="dlg-title"></h2>
+          <p id="dlgAuthor" class="dlg-subtitle"></p>
+        </div>
+        <div class="dlg-actions">
+          <button type="button" id="dlgStashBtn" class="btn btn-secondary btn-sm"></button>
+          <button type="button" id="dlgClose" class="btn-icon" aria-label="Close audiobook details">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="playerWrap" class="player-wrap"></div>
+      <div id="dlgBody" class="dlg-body"></div>
+    </dialog>
+
+    <!-- Stash Modal -->
+    <dialog id="stashDlg" class="stash-dialog" aria-labelledby="stashDlgTitle">
+      <div class="dlg-head">
+        <div class="dlg-title-wrap">
+          <h2 id="stashDlgTitle" class="dlg-title">My Listening Stash</h2>
+          <p id="stashDlgCount" class="dlg-subtitle tabular"></p>
+        </div>
+        <div class="dlg-actions">
+          <button type="button" id="copyForStashBtn" class="btn btn-primary btn-sm">
+            Copy for The Stash
+          </button>
+          <button type="button" id="copyListBtn" class="btn btn-secondary btn-sm">Copy list</button>
+          <button type="button" id="downloadJsonBtn" class="btn btn-secondary btn-sm">
+            Download JSON
+          </button>
+          <button type="button" id="stashClose" class="btn-icon" aria-label="Close stash">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="stashBody" class="dlg-body"></div>
+    </dialog>
+
+    <script>
+      "use strict";
+
+      /* ---------- Config ---------- */
+      const API = "https://archive.org/advancedsearch.php";
+      const PAGE_SIZE = 24;
+      const STORAGE_KEY = "spokenvault.stash";
+
+      const SCOPE_LABELS = {
+        audiobooks: "Audiobooks & Poetry",
+        librivox: "LibriVox Public Domain",
+        dramas: "Radio & Audio Dramas",
+        all: "Any Audio",
+      };
+
+      const LANGUAGE_QUERIES = {
+        en: "(English OR eng)",
+        fr: "(French OR fre OR fra)",
+        de: "(German OR ger OR deu)",
+        es: "(Spanish OR spa)",
+        it: "(Italian OR ita)",
+        ru: "(Russian OR rus)",
+        ja: "(Japanese OR jpn)",
+        la: "(Latin OR lat)",
+      };
+
+      const GENRES = [
+        ["Mystery & Detective", ["mystery", "detective", "sherlock", '"crime fiction"']],
+        ["Sci-Fi", ['"science fiction"', '"sci-fi"', "scifi", "space"]],
+        ["Horror & Gothic", ["horror", "gothic", "ghost", "supernatural"]],
+        ["Fantasy & Myth", ["fantasy", '"fairy tales"', "mythology", "folklore"]],
+        ["Classic Fiction", ["classic", "classics", "novel", "literature"]],
+        ["Philosophy", ["philosophy", "stoicism", "ethics"]],
+        ["History & Biography", ["history", "historical", "biography", "memoir"]],
+        ["Adventure", ["adventure", "voyage", "western", "expedition"]],
+        ["Short Stories", ['"short stories"', '"short story"', "anthology"]],
+        ["Poetry", ["poetry", "poems", "verse"]],
+        ["Essays & Science", ["essays", "nonfiction", '"non-fiction"', "science"]],
+        [
+          "Full Cast / Dramatic",
+          ['"dramatic reading"', '"full cast"', '"radio drama"', "dramatization"],
+        ],
+        ["Children & Fables", ["children", "juvenile", "fables"]],
+        ["Romance", ["romance", '"love stories"']],
+      ];
+
+      const ADULT_NOT =
+        "(collection:(adult OR erotica) OR subject:(xxx OR porn OR adult OR erotica OR hardcore) OR title:(porn OR xxx))";
+
+      /* ---------- State ---------- */
+      const $ = (id) => document.getElementById(id);
+      const selectedGenres = new Set(["Mystery & Detective"]);
+      const docsById = new Map();
+      let renderedIds = new Set();
+      let currentPage = 1;
+      let totalMatches = 0;
+      let randomPageNotice = null;
+      let activeController = null;
+      let activeDetailController = null;
+      let activeItemId = null;
+      let memStash = {};
+
+      /* ---------- Stash persistence ---------- */
+      function loadStash() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch {
+          return { ...memStash };
+        }
+      }
+
+      function saveStash(next) {
+        memStash = { ...next };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Fallback remains in memory
+        }
+      }
+
+      function isInStash(id) {
+        return Boolean(loadStash()[id]);
+      }
+
+      function toggleStash(id) {
+        const s = loadStash();
+        if (s[id]) {
+          delete s[id];
+        } else {
+          const d = docsById.get(id) || {
+            identifier: id,
+            title: id,
+            creator: "",
+            year: null,
+            runtime: "",
+          };
+          const tags = [...selectedGenres].map((g) => g.toLowerCase());
+          if (d.year) tags.push(Math.floor(d.year / 10) * 10 + "s");
+          s[id] = {
+            id,
+            title: d.title || id,
+            creator: d.creator || "",
+            year: d.year || null,
+            runtime: d.runtime || "",
+            tags,
+            desc: d.desc || "",
+            license: d.license || null,
+          };
+        }
+        saveStash(s);
+        refreshStashUI();
+      }
+
+      function enrichStash(id, detail) {
+        const s = loadStash();
+        if (!s[id]) return;
+        s[id].creator = detail.creator || s[id].creator;
+        s[id].runtime = detail.runtime || s[id].runtime;
+        s[id].desc = detail.description || s[id].desc;
+        s[id].license = detail.licenseUrl || s[id].license;
+        saveStash(s);
+      }
+
+      function buildStashBundle() {
+        const items = Object.values(loadStash());
+        return {
+          format: "spokenvault-v1",
+          exportedAt: new Date().toISOString(),
+          stash: {
+            name: "Spoken Vault",
+            desc: "Audiobooks, LibriVox recordings, and audio dramas found on Internet Archive",
+          },
+          cards: items.map((item) => {
+            const bits = [];
+            if (item.creator) bits.push("By " + item.creator + ".");
+            if (item.year) bits.push(item.year + " recording/edition.");
+            if (item.runtime) bits.push("Runtime: " + item.runtime + ".");
+            if (item.desc) {
+              bits.push(item.desc.length > 220 ? item.desc.slice(0, 220).trim() + "…" : item.desc);
+            }
+            bits.push(
+              item.license
+                ? "License listed by uploader: " + item.license + " (verify)."
+                : "Rights: no license listed — verify before reusing."
+            );
+            return {
+              title: item.title + (item.year ? " (" + item.year + ")" : ""),
+              idea: bits.join(" "),
+              tags: (item.tags || []).concat(["audiobook", "internet-archive"]),
+              source: "https://archive.org/details/" + item.id,
+              origin: "manual",
+            };
+          }),
+        };
+      }
+
+      function formatStashPlainText() {
+        return Object.values(loadStash())
+          .map((item) => {
+            const author = item.creator ? " by " + item.creator : "";
+            const year = item.year ? " (" + item.year + ")" : "";
+            return item.title + author + year + " — https://archive.org/details/" + item.id;
+          })
+          .join("\n");
+      }
+
+      function refreshStashUI() {
+        const count = Object.keys(loadStash()).length;
+        $("stashCount").textContent = String(count);
+
+        document.querySelectorAll("[data-pin-id]").forEach((btn) => {
+          const saved = isInStash(btn.dataset.pinId);
+          btn.setAttribute("aria-pressed", String(saved));
+          btn.title = saved ? "In your stash" : "Save to stash";
+          const path = btn.querySelector("path");
+          if (path) path.setAttribute("fill", saved ? "currentColor" : "none");
+        });
+
+        if (activeItemId) {
+          const saved = isInStash(activeItemId);
+          $("dlgStashBtn").textContent = saved ? "In stash" : "Add to stash";
+          $("dlgStashBtn").className = saved
+            ? "btn btn-primary btn-sm"
+            : "btn btn-secondary btn-sm";
+        }
+      }
+
+      /* ---------- Helpers ---------- */
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      function toList(val) {
+        if (Array.isArray(val)) return val.map((v) => String(v).trim()).filter(Boolean);
+        if (typeof val === "string" && val.trim()) return [val.trim()];
+        if (typeof val === "number") return [String(val)];
+        return [];
+      }
+
+      function formatRuntime(raw) {
+        const first = toList(raw)[0];
+        if (!first) return "";
+        if (first.includes(":")) {
+          const segs = first.split(":").map((s) => Number.parseInt(s, 10));
+          if (segs.every((n) => !Number.isNaN(n))) {
+            if (segs.length === 3) {
+              return segs[0] > 0 ? segs[0] + "h " + segs[1] + "m" : segs[1] + "m";
+            }
+            if (segs.length === 2) {
+              if (segs[0] >= 60) {
+                return Math.floor(segs[0] / 60) + "h " + (segs[0] % 60) + "m";
+              }
+              return segs[0] > 0 ? segs[0] + "m" : segs[1] + "s";
+            }
+          }
+          return first;
+        }
+        const secs = Number.parseFloat(first);
+        if (!Number.isNaN(secs) && secs > 0) {
+          const mins = Math.round(secs / 60);
+          if (mins >= 60) return Math.floor(mins / 60) + "h " + (mins % 60) + "m";
+          return mins > 0 ? mins + "m" : Math.round(secs) + "s";
+        }
+        return first;
+      }
+
+      function stripHtml(raw) {
+        const joined = toList(raw).join("\n\n");
+        if (!joined) return "";
+        try {
+          const parsed = new DOMParser().parseFromString(joined, "text/html");
+          return (parsed.body.textContent || "")
+            .replace(/\s+\n/g, "\n")
+            .replace(/\n{3,}/g, "\n\n")
+            .trim();
+        } catch {
+          return joined.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        }
+      }
+
+      function createBookmarkSvg(filled) {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("width", "15");
+        svg.setAttribute("height", "15");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z");
+        path.setAttribute("fill", filled ? "currentColor" : "none");
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function createHeadphonesSvg() {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("width", "16");
+        svg.setAttribute("height", "16");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        const p1 = document.createElementNS(svgNS, "path");
+        p1.setAttribute(
+          "d",
+          "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+        );
+        svg.appendChild(p1);
+        return svg;
+      }
+
+      /* ---------- Query builder ---------- */
+      function getScope() {
+        const checked = document.querySelector('input[name="scope"]:checked');
+        return checked ? checked.value : "audiobooks";
+      }
+
+      function setScope(scope) {
+        document.querySelectorAll('input[name="scope"]').forEach((r) => {
+          r.checked = r.value === scope;
+        });
+        document.querySelectorAll("#topNav [data-scope]").forEach((btn) => {
+          if (btn.dataset.scope === scope) btn.setAttribute("aria-current", "true");
+          else btn.removeAttribute("aria-current");
+        });
+      }
+
+      function cleanQueryText(s) {
+        return s.replace(/["():[\]{}^~\\/!]/g, " ").replace(/\s+/g, " ").trim();
+      }
+
+      function fieldMatch(expr, deep) {
+        return (
+          "(title:(" +
+          expr +
+          ") OR creator:(" +
+          expr +
+          ") OR subject:(" +
+          expr +
+          ")" +
+          (deep ? " OR description:(" + expr + ")" : "") +
+          ")"
+        );
+      }
+
+      function buildQuery() {
+        const scope = getScope();
+        const deep = $("deep").checked;
+        const hideAdult = $("hideAdult").checked;
+        const era = $("era").value;
+        const lang = $("lang").value;
+        const text = cleanQueryText($("q").value);
+
+        const parts = ["mediatype:audio"];
+        if (scope === "audiobooks") {
+          parts.push(
+            '(collection:librivoxaudio OR collection:audio_bookspoetry OR subject:audiobook OR subject:audiobooks OR subject:"audio book" OR title:audiobook)'
+          );
+        } else if (scope === "librivox") {
+          parts.push("collection:librivoxaudio");
+        } else if (scope === "dramas") {
+          parts.push(
+            '(collection:oldtimeradio OR subject:"radio drama" OR subject:"dramatization" OR subject:"full cast" OR subject:"audio drama")'
+          );
+        }
+
+        if (text) {
+          parts.push(fieldMatch(text.split(" ").join(" AND "), deep));
+        }
+
+        if (selectedGenres.size > 0) {
+          const terms = GENRES.filter(([name]) => selectedGenres.has(name)).flatMap(([, t]) => t);
+          if (terms.length > 0) parts.push(fieldMatch(terms.join(" OR "), deep));
+        }
+
+        if (era === "pre1900") {
+          parts.push("year:[1 TO 1899]");
+        } else if (era) {
+          const y = Number(era);
+          if (!Number.isNaN(y)) parts.push("year:[" + y + " TO " + (y + 9) + "]");
+        }
+
+        if (lang && LANGUAGE_QUERIES[lang]) {
+          parts.push("language:" + LANGUAGE_QUERIES[lang]);
+        }
+
+        if (hideAdult) parts.push("NOT " + ADULT_NOT);
+        return parts.join(" AND ");
+      }
+
+      /* ---------- Rendering ---------- */
+      function renderSkeletons() {
+        const grid = $("grid");
+        grid.textContent = "";
+        for (let i = 0; i < 10; i++) {
+          const card = el("div", "skeleton");
+          card.appendChild(el("div", "skel-cover"));
+          const body = el("div", "skel-body");
+          body.appendChild(el("div", "skel-line"));
+          body.appendChild(el("div", "skel-line short"));
+          body.appendChild(el("div", "skel-line tiny"));
+          card.appendChild(body);
+          grid.appendChild(card);
+        }
+      }
+
+      function renderMetaCounts(isLoading) {
+        const box = $("metaCounts");
+        box.textContent = "";
+        if (isLoading) {
+          box.textContent = "Searching Internet Archive…";
+          return;
+        }
+        const scopeLabel = SCOPE_LABELS[getScope()] || "Audiobooks";
+        box.appendChild(
+          el(
+            "span",
+            "meta-strong",
+            totalMatches.toLocaleString() + (totalMatches === 1 ? " match" : " matches")
+          )
+        );
+        if (renderedIds.size > 0) {
+          box.appendChild(el("span", "meta-sep", "·"));
+          box.appendChild(el("span", "", "showing " + renderedIds.size.toLocaleString()));
+        }
+        box.appendChild(el("span", "meta-sep", "·"));
+        box.appendChild(el("span", "", scopeLabel));
+        if (randomPageNotice !== null) {
+          box.appendChild(el("span", "meta-sep", "·"));
+          box.appendChild(el("span", "meta-accent", "Random page " + randomPageNotice));
+        }
+      }
+
+      function showError(msg) {
+        const err = $("metaError");
+        err.textContent = "";
+        if (!msg) {
+          err.hidden = true;
+          return;
+        }
+        err.hidden = false;
+        err.appendChild(el("span", "", msg));
+        const retry = el("button", "text-link-btn", "Retry");
+        retry.type = "button";
+        retry.addEventListener("click", () => runSearch(false, currentPage));
+        err.appendChild(retry);
+      }
+
+      function createBookplate(doc) {
+        const plate = el("div", "bookplate");
+        const iconWrap = el("div", "bookplate-icon");
+        iconWrap.appendChild(createHeadphonesSvg());
+        plate.appendChild(iconWrap);
+        plate.appendChild(el("div", "bookplate-title", doc.title));
+        if (doc.creator) plate.appendChild(el("div", "bookplate-author", doc.creator));
+        return plate;
+      }
+
+      function appendCard(doc) {
+        if (renderedIds.has(doc.identifier)) return;
+        renderedIds.add(doc.identifier);
+
+        const article = el("article", "card");
+        const btn = el("button", "card-main");
+        btn.type = "button";
+        btn.addEventListener("click", () => openItem(doc.identifier));
+
+        const cover = el("div", "cover");
+        const img = new Image();
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        img.alt = "Cover artwork for " + doc.title;
+        img.src = "https://archive.org/services/img/" + encodeURIComponent(doc.identifier);
+        img.onerror = () => {
+          img.remove();
+          cover.appendChild(createBookplate(doc));
+        };
+        cover.appendChild(img);
+        btn.appendChild(cover);
+
+        const body = el("div", "card-body");
+        body.appendChild(el("h3", "card-title", doc.title));
+        body.appendChild(
+          el("p", "card-author", doc.creator || "Narrator / author unlisted")
+        );
+
+        const meta = el("div", "card-meta tabular");
+        const bits = [doc.year ? String(doc.year) : "Year unknown"];
+        if (doc.runtime) bits.push(doc.runtime);
+        bits.push(doc.downloads.toLocaleString() + " listens");
+        bits.forEach((b, idx) => {
+          if (idx > 0) meta.appendChild(el("span", "meta-sep", "·"));
+          meta.appendChild(el("span", "", b));
+        });
+        body.appendChild(meta);
+        btn.appendChild(body);
+        article.appendChild(btn);
+
+        const saved = isInStash(doc.identifier);
+        const pin = el("button", "stash-pin");
+        pin.type = "button";
+        pin.dataset.pinId = doc.identifier;
+        pin.setAttribute("aria-pressed", String(saved));
+        pin.setAttribute(
+          "aria-label",
+          saved ? "Remove " + doc.title + " from stash" : "Save " + doc.title + " to stash"
+        );
+        pin.title = saved ? "In your stash" : "Save to stash";
+        pin.appendChild(createBookmarkSvg(saved));
+        pin.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleStash(doc.identifier);
+        });
+        article.appendChild(pin);
+
+        $("grid").appendChild(article);
+      }
+
+      function renderEmptyState() {
+        const grid = $("grid");
+        grid.textContent = "";
+        grid.style.display = "block";
+        const box = el("div", "empty-box");
+        box.appendChild(el("h2", "", "No matching audiobooks found"));
+        box.appendChild(
+          el(
+            "p",
+            "",
+            "Try fewer genre filters, switch to Any year or Any language, or enable description matching for broader results."
+          )
+        );
+        const resetBtn = el("button", "btn btn-secondary", "Reset filters");
+        resetBtn.type = "button";
+        resetBtn.addEventListener("click", resetAllFilters);
+        box.appendChild(resetBtn);
+        grid.appendChild(box);
+      }
+
+      /* ---------- Search ---------- */
+      function normalizeDoc(raw) {
+        const id = raw.identifier || "";
+        const yr = raw.year != null ? Number.parseInt(String(raw.year), 10) : NaN;
+        return {
+          identifier: id,
+          title: toList(raw.title)[0] || id,
+          creator: toList(raw.creator).join(", "),
+          year: !Number.isNaN(yr) ? yr : null,
+          downloads: typeof raw.downloads === "number" ? raw.downloads : 0,
+          runtime: formatRuntime(raw.runtime),
+          language: toList(raw.language).join(", "),
+          collections: toList(raw.collection),
+        };
+      }
+
+      async function runSearch(reset, forcePage, fromRandom) {
+        if (activeController) activeController.abort();
+        activeController = new AbortController();
+        const { signal } = activeController;
+
+        const q = buildQuery();
+        $("queryDisplay").textContent = q;
+        showError("");
+
+        if (reset) {
+          currentPage = forcePage || 1;
+          renderedIds = new Set();
+          if (!fromRandom) randomPageNotice = null;
+          $("grid").style.display = "";
+          renderSkeletons();
+          renderMetaCounts(true);
+          $("moreWrap").hidden = true;
+        } else {
+          if (forcePage) currentPage = forcePage;
+          $("moreBtn").disabled = true;
+          $("moreBtn").textContent = "Loading more…";
+        }
+
+        const params = new URLSearchParams({
+          q,
+          rows: String(PAGE_SIZE),
+          page: String(currentPage),
+          output: "json",
+        });
+        [
+          "identifier",
+          "title",
+          "creator",
+          "year",
+          "downloads",
+          "runtime",
+          "language",
+          "collection",
+        ].forEach((f) => params.append("fl[]", f));
+        params.append("sort[]", $("sort").value);
+
+        try {
+          const resp = await fetch(API + "?" + params.toString(), { signal });
+          if (!resp.ok) throw new Error("Archive returned HTTP " + resp.status);
+          const data = await resp.json();
+          if (signal.aborted) return;
+
+          totalMatches = Number(data?.response?.numFound || 0);
+          const rawDocs = Array.isArray(data?.response?.docs) ? data.response.docs : [];
+          const normalized = rawDocs.filter((d) => d.identifier).map(normalizeDoc);
+
+          if (reset) $("grid").textContent = "";
+
+          if (totalMatches === 0 && reset) {
+            renderEmptyState();
+          } else {
+            $("grid").style.display = "";
+            normalized.forEach((doc) => {
+              docsById.set(doc.identifier, doc);
+              appendCard(doc);
+            });
+          }
+
+          renderMetaCounts(false);
+          const hasMore =
+            normalized.length >= PAGE_SIZE &&
+            currentPage * PAGE_SIZE < totalMatches &&
+            renderedIds.size < totalMatches;
+          $("moreWrap").hidden = !hasMore;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+          renderMetaCounts(false);
+          showError(
+            "Search failed: " + err.message + ". Internet Archive may be busy — please try again."
+          );
+          if (reset && renderedIds.size === 0) $("grid").textContent = "";
+        } finally {
+          $("moreBtn").disabled = false;
+          $("moreBtn").textContent = "Load more audiobooks";
+        }
+      }
+
+      async function surpriseMe() {
+        const btn = $("surpriseBtn");
+        btn.disabled = true;
+        btn.textContent = "Jumping…";
+        showError("");
+
+        try {
+          const q = buildQuery();
+          const params = new URLSearchParams({ q, rows: "1", output: "json" });
+          params.append("fl[]", "identifier");
+          const resp = await fetch(API + "?" + params.toString());
+          if (!resp.ok) throw new Error("Archive returned HTTP " + resp.status);
+          const data = await resp.json();
+          const n = Number(data?.response?.numFound || 0);
+          const maxPages = Math.max(1, Math.min(Math.floor(n / PAGE_SIZE), 400));
+          const randomPage = 1 + Math.floor(Math.random() * maxPages);
+          randomPageNotice = randomPage;
+          await runSearch(true, randomPage, true);
+        } catch (err) {
+          showError("Surprise jump failed: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Surprise me";
+        }
+      }
+
+      /* ---------- Item detail modal ---------- */
+      function classifyLicense(url) {
+        if (!url) {
+          return {
+            kind: "warn",
+            title: "No license listed by uploader",
+            detail:
+              "Being hosted on the Internet Archive does not guarantee public-domain status. Verify rights on the archive page before reusing audio.",
+          };
+        }
+        const lower = url.toLowerCase();
+        if (lower.includes("publicdomain") || lower.includes("zero/1.0")) {
+          return {
+            kind: "good",
+            title: "Public Domain listed by uploader",
+            detail: url + " — verify jurisdiction rules before commercial or broadcast reuse.",
+          };
+        }
+        return {
+          kind: "good",
+          title: "License listed by uploader",
+          detail: url + " — confirm license terms apply to your intended use.",
+        };
+      }
+
+      function buildAccessionRows(dl, rows) {
+        dl.textContent = "";
+        rows.forEach(([label, val, isMono]) => {
+          if (!val) return;
+          const row = el("div", "acc-row");
+          row.appendChild(el("dt", "", label));
+          row.appendChild(el("dd", isMono ? "mono tabular" : "", val));
+          dl.appendChild(row);
+        });
+      }
+
+      async function openItem(id) {
+        if (activeDetailController) activeDetailController.abort();
+        activeDetailController = new AbortController();
+
+        const doc = docsById.get(id) || {
+          identifier: id,
+          title: id,
+          creator: "",
+          year: null,
+          downloads: 0,
+          runtime: "",
+          language: "",
+          collections: [],
+        };
+
+        activeItemId = id;
+        $("dlgTitle").textContent = doc.title || id;
+        $("dlgAuthor").textContent = doc.creator || "";
+        refreshStashUI();
+
+        const playerWrap = $("playerWrap");
+        playerWrap.textContent = "";
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://archive.org/embed/" + encodeURIComponent(id) + "?playlist=1";
+        iframe.title = "Internet Archive audio player for " + (doc.title || id);
+        iframe.allow = "autoplay; fullscreen";
+        iframe.allowFullscreen = true;
+        playerWrap.appendChild(iframe);
+
+        const body = $("dlgBody");
+        body.textContent = "";
+
+        const dl = el("dl", "accession-grid");
+        buildAccessionRows(dl, [
+          ["Author / Creator", doc.creator, false],
+          ["Year / Date", doc.year ? String(doc.year) : "", true],
+          ["Runtime", doc.runtime, true],
+          ["Language", doc.language, false],
+          ["Listens", doc.downloads ? doc.downloads.toLocaleString() : "", true],
+          ["Collections", (doc.collections || []).slice(0, 5).join(", "), false],
+          ["Archive ID", id, true],
+        ]);
+        body.appendChild(dl);
+
+        const notesSlot = el("div");
+        body.appendChild(notesSlot);
+
+        const rightsBox = el("div", "rights-box");
+        rightsBox.textContent = "Checking license and rights metadata from Internet Archive…";
+        body.appendChild(rightsBox);
+
+        const linksRow = el("div", "dlg-links");
+        const archiveLink = el("a", "", "Open full item on archive.org ↗");
+        archiveLink.href = "https://archive.org/details/" + encodeURIComponent(id);
+        archiveLink.target = "_blank";
+        archiveLink.rel = "noopener noreferrer";
+        linksRow.appendChild(archiveLink);
+        body.appendChild(linksRow);
+
+        $("itemDlg").showModal();
+
+        try {
+          const resp = await fetch(
+            "https://archive.org/metadata/" + encodeURIComponent(id) + "/metadata",
+            { signal: activeDetailController.signal }
+          );
+          if (!resp.ok) throw new Error("Metadata HTTP " + resp.status);
+          const data = await resp.json();
+          const md = data?.result || {};
+
+          const detail = {
+            creator: toList(md.creator).join(", "),
+            collections: toList(md.collection),
+            language: toList(md.language).join(", "),
+            runtime: formatRuntime(md.runtime),
+            date: toList(md.date)[0] || toList(md.year)[0] || "",
+            licenseUrl:
+              typeof md.licenseurl === "string" && md.licenseurl.trim()
+                ? md.licenseurl.trim()
+                : null,
+            description: stripHtml(md.description),
+            source: toList(md.source)[0] || "",
+          };
+
+          if (detail.creator && !$("dlgAuthor").textContent) {
+            $("dlgAuthor").textContent = detail.creator;
+          }
+
+          doc.creator = detail.creator || doc.creator;
+          doc.runtime = detail.runtime || doc.runtime;
+          doc.desc = detail.description || doc.desc;
+          doc.license = detail.licenseUrl || doc.license;
+          docsById.set(id, doc);
+          enrichStash(id, detail);
+
+          buildAccessionRows(dl, [
+            ["Author / Creator", detail.creator || doc.creator, false],
+            ["Year / Date", doc.year ? String(doc.year) : detail.date, true],
+            ["Runtime", detail.runtime || doc.runtime, true],
+            ["Language", detail.language || doc.language, false],
+            ["Listens", doc.downloads ? doc.downloads.toLocaleString() : "", true],
+            [
+              "Collections",
+              (detail.collections.length ? detail.collections : doc.collections || [])
+                .slice(0, 5)
+                .join(", "),
+              false,
+            ],
+            ["Archive ID", id, true],
+          ]);
+
+          if (detail.description) {
+            notesSlot.appendChild(el("h3", "notes-title", "Catalog notes"));
+            const snippet =
+              detail.description.length > 900
+                ? detail.description.slice(0, 900).trim() + "…"
+                : detail.description;
+            notesSlot.appendChild(el("p", "notes-text", snippet));
+          }
+
+          const lic = classifyLicense(detail.licenseUrl);
+          rightsBox.className = "rights-box " + lic.kind;
+          rightsBox.textContent = "";
+          const inner = el("div");
+          inner.appendChild(el("strong", "", lic.title));
+          inner.appendChild(el("p", "", lic.detail));
+          rightsBox.appendChild(inner);
+
+          if (detail.source && detail.source.startsWith("http")) {
+            const srcLink = el("a", "", "Source text ↗");
+            srcLink.href = detail.source;
+            srcLink.target = "_blank";
+            srcLink.rel = "noopener noreferrer";
+            linksRow.appendChild(srcLink);
+          }
+        } catch (err) {
+          if (err.name === "AbortError") return;
+          rightsBox.className = "rights-box warn";
+          rightsBox.textContent =
+            "Could not load extended metadata. Check the Archive item page directly to verify rights before reusing audio.";
+        }
+      }
+
+      function closeItemModal() {
+        if (activeDetailController) activeDetailController.abort();
+        activeItemId = null;
+        $("playerWrap").textContent = "";
+        if ($("itemDlg").open) $("itemDlg").close();
+      }
+
+      /* ---------- Stash modal ---------- */
+      function renderStashModal() {
+        const items = Object.values(loadStash());
+        $("stashDlgCount").textContent = items.length + (items.length === 1 ? " book" : " books");
+        $("downloadJsonBtn").disabled = items.length === 0;
+
+        const body = $("stashBody");
+        body.textContent = "";
+
+        if (items.length === 0) {
+          const empty = el("div", "stash-empty");
+          empty.appendChild(el("h3", "", "Your stash is empty"));
+          empty.appendChild(
+            el(
+              "p",
+              "",
+              "Click the bookmark icon on any audiobook card or open a title and select Add to stash to build a listening queue or export list."
+            )
+          );
+          body.appendChild(empty);
+          return;
+        }
+
+        const ul = el("ul", "stash-list");
+        items.forEach((item) => {
+          const li = el("li", "stash-item");
+          const left = el("div", "stash-left");
+
+          const img = new Image();
+          img.className = "stash-thumb";
+          img.alt = "";
+          img.referrerPolicy = "no-referrer";
+          img.src = "https://archive.org/services/img/" + encodeURIComponent(item.id);
+          img.onerror = () => img.remove();
+          left.appendChild(img);
+
+          const info = el("div", "stash-info");
+          const a = el("a", "stash-link", item.title);
+          a.href = "https://archive.org/details/" + encodeURIComponent(item.id);
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          info.appendChild(a);
+
+          const subParts = [];
+          if (item.creator) subParts.push(item.creator);
+          if (item.year) subParts.push(String(item.year));
+          if (item.runtime) subParts.push(item.runtime);
+          if (subParts.length) info.appendChild(el("div", "stash-sub tabular", subParts.join(" · ")));
+
+          left.appendChild(info);
+          li.appendChild(left);
+
+          const ctrls = el("div", "stash-controls");
+          const listenBtn = el("button", "btn btn-secondary btn-sm", "Listen");
+          listenBtn.type = "button";
+          listenBtn.addEventListener("click", () => {
+            $("stashDlg").close();
+            if (!docsById.has(item.id)) {
+              docsById.set(item.id, {
+                identifier: item.id,
+                title: item.title,
+                creator: item.creator || "",
+                year: item.year || null,
+                downloads: 0,
+                runtime: item.runtime || "",
+                language: "",
+                collections: [],
+              });
+            }
+            openItem(item.id);
+          });
+          ctrls.appendChild(listenBtn);
+
+          const rmBtn = el("button", "btn btn-secondary btn-sm", "Remove");
+          rmBtn.type = "button";
+          rmBtn.addEventListener("click", () => {
+            toggleStash(item.id);
+            renderStashModal();
+          });
+          ctrls.appendChild(rmBtn);
+
+          li.appendChild(ctrls);
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+
+      /* ---------- Genre chips & filters ---------- */
+      function updateClearGenresBtn() {
+        const btn = $("clearGenres");
+        if (selectedGenres.size > 0) {
+          btn.hidden = false;
+          btn.textContent = "Clear genres (" + selectedGenres.size + ")";
+        } else {
+          btn.hidden = true;
+        }
+      }
+
+      function renderGenreButtons() {
+        const wrap = $("genres");
+        wrap.textContent = "";
+        GENRES.forEach(([name]) => {
+          const btn = el("button", "genre-btn", name);
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", String(selectedGenres.has(name)));
+          btn.addEventListener("click", () => {
+            if (selectedGenres.has(name)) selectedGenres.delete(name);
+            else selectedGenres.add(name);
+            btn.setAttribute("aria-pressed", String(selectedGenres.has(name)));
+            updateClearGenresBtn();
+            runSearch(true);
+          });
+          wrap.appendChild(btn);
+        });
+        updateClearGenresBtn();
+      }
+
+      function resetAllFilters() {
+        $("q").value = "";
+        $("clearQ").hidden = true;
+        $("era").value = "";
+        $("lang").value = "";
+        $("sort").value = "downloads desc";
+        $("deep").checked = false;
+        $("hideAdult").checked = true;
+        setScope("audiobooks");
+        selectedGenres.clear();
+        renderGenreButtons();
+        runSearch(true);
+      }
+
+      /* ---------- Wire up events ---------- */
+      $("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runSearch(true);
+      });
+
+      $("q").addEventListener("input", () => {
+        $("clearQ").hidden = !$("q").value;
+      });
+
+      $("clearQ").addEventListener("click", () => {
+        $("q").value = "";
+        $("clearQ").hidden = true;
+        runSearch(true);
+      });
+
+      ["era", "lang", "sort", "deep", "hideAdult"].forEach((id) => {
+        $(id).addEventListener("change", () => runSearch(true));
+      });
+
+      document.querySelectorAll('input[name="scope"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          setScope(radio.value);
+          runSearch(true);
+        });
+      });
+
+      document.querySelectorAll("#topNav [data-scope]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (getScope() === btn.dataset.scope) return;
+          setScope(btn.dataset.scope);
+          runSearch(true);
+        });
+      });
+
+      $("brandReset").addEventListener("click", (e) => {
+        e.preventDefault();
+        $("q").value = "";
+        $("clearQ").hidden = true;
+        $("era").value = "";
+        $("lang").value = "";
+        $("sort").value = "downloads desc";
+        $("deep").checked = false;
+        $("hideAdult").checked = true;
+        setScope("audiobooks");
+        selectedGenres.clear();
+        selectedGenres.add("Mystery & Detective");
+        renderGenreButtons();
+        runSearch(true);
+      });
+
+      $("clearGenres").addEventListener("click", () => {
+        selectedGenres.clear();
+        renderGenreButtons();
+        runSearch(true);
+      });
+
+      $("surpriseBtn").addEventListener("click", surpriseMe);
+      $("moreBtn").addEventListener("click", () => runSearch(false, currentPage + 1));
+
+      $("copyQueryBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText($("queryDisplay").textContent || "");
+          $("copyQueryBtn").textContent = "Copied";
+          window.setTimeout(() => ($("copyQueryBtn").textContent = "Copy"), 1500);
+        } catch {
+          $("copyQueryBtn").textContent = "Blocked";
+          window.setTimeout(() => ($("copyQueryBtn").textContent = "Copy"), 1500);
+        }
+      });
+
+      $("dlgStashBtn").addEventListener("click", () => {
+        if (activeItemId) toggleStash(activeItemId);
+      });
+
+      $("dlgClose").addEventListener("click", closeItemModal);
+      $("itemDlg").addEventListener("close", () => {
+        if (activeDetailController) activeDetailController.abort();
+        activeItemId = null;
+        $("playerWrap").textContent = "";
+      });
+      $("itemDlg").addEventListener("click", (e) => {
+        if (e.target === $("itemDlg")) closeItemModal();
+      });
+
+      $("stashBtn").addEventListener("click", () => {
+        renderStashModal();
+        $("stashDlg").showModal();
+      });
+
+      $("stashClose").addEventListener("click", () => $("stashDlg").close());
+      $("stashDlg").addEventListener("click", (e) => {
+        if (e.target === $("stashDlg")) $("stashDlg").close();
+      });
+
+      $("copyForStashBtn").addEventListener("click", async () => {
+        const count = Object.keys(loadStash()).length;
+        if (!count) {
+          $("copyForStashBtn").textContent = "Nothing saved yet";
+          window.setTimeout(() => ($("copyForStashBtn").textContent = "Copy for The Stash"), 1600);
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(buildStashBundle(), null, 2));
+          $("copyForStashBtn").textContent = "Copied " + count;
+        } catch {
+          $("copyForStashBtn").textContent = "Copy blocked — use Download";
+        }
+        window.setTimeout(() => ($("copyForStashBtn").textContent = "Copy for The Stash"), 2000);
+      });
+
+      $("copyListBtn").addEventListener("click", async () => {
+        const count = Object.keys(loadStash()).length;
+        if (!count) {
+          $("copyListBtn").textContent = "Nothing saved yet";
+          window.setTimeout(() => ($("copyListBtn").textContent = "Copy list"), 1600);
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(formatStashPlainText());
+          $("copyListBtn").textContent = "Copied";
+        } catch {
+          $("copyListBtn").textContent = "Copy blocked";
+        }
+        window.setTimeout(() => ($("copyListBtn").textContent = "Copy list"), 1600);
+      });
+
+      $("downloadJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(buildStashBundle(), null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "spoken-vault-stash.json";
+        a.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      /* ---------- Init ---------- */
+      renderGenreButtons();
+      refreshStashUI();
+      runSearch(true);
+    </script>
   </body>
 </html>
-
