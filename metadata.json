@@ -1,0 +1,6 @@
+{
+  "name": "The Spoken Vault",
+  "description": "Search and listen to audiobooks, LibriVox recordings, and classic radio dramas from the Internet Archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
